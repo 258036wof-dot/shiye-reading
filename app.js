@@ -1895,5 +1895,16 @@
     }
   });
 
+  // Public showcase links open the requested screen without a login detour.
+  const showcaseRoutes = { home: 'home', library: 'shelf', profile: 'mine', discover: 'discover', write: 'write', search: 'search', drafts: 'drafts', shortcuts: 'home' };
+  function applyShowcaseRoute() {
+    const requested = new URLSearchParams(location.search).get('screen');
+    if (!Object.prototype.hasOwnProperty.call(showcaseRoutes, requested)) return false;
+    page = showcaseRoutes[requested];
+    stack = [];
+    state.sheet = requested === 'shortcuts' ? 'hub' : null;
+    return true;
+  }
+  applyShowcaseRoute();
   render();
 })();
