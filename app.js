@@ -459,10 +459,7 @@
   }
 
   function renderStatus(isDesktop = false) {
-    return `<div class="status ${isDesktop ? 'status-desktop' : ''}">
-      <span>9:41</span>
-      <span class="status-icons">▮▮▮ ◔ ▬</span>
-    </div>`;
+    return '';
   }
 
   function renderBar(title, rightHtml = '') {
@@ -643,7 +640,7 @@
             </div>
             <button class="icon-btn" data-act="closeSheet" aria-label="关闭目录">${ICONS.close}</button>
           </div>
-          <div class="list-panel" style="margin:8px 0 0">
+          <div class="list-panel toc-list" style="margin:8px 0 0">
             ${b.chapters.map((ch, idx) => {
               const num = idx + 1;
               const isCur = num === state.chapter && page === 'reader';
