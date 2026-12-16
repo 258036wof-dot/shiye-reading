@@ -652,6 +652,17 @@ button:active {
   border-bottom: 0;
 }
 
+/* Chapter contents use alternating surfaces instead of separator lines. */
+.toc-list .listbtn {
+  border-bottom: 0;
+  padding: 16px;
+  background: var(--white);
+}
+
+.toc-list .listbtn:nth-child(even) {
+  background: var(--bg-section);
+}
+
 .listbtn-left {
   display: flex;
   align-items: center;
@@ -1009,12 +1020,14 @@ textarea {
 }
 
 .nav .nav-mine .mine-circle {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   margin-top: -22px;
   border-radius: 50%;
   background: var(--bg-section);
-  border: 2px solid var(--bg-page);
+  border: 0;
+  outline: 6px solid var(--bg-nav);
+  outline-offset: 0;
   display: grid;
   place-items: center;
   color: var(--bg-nav);
